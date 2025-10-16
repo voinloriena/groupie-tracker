@@ -41,16 +41,6 @@
     ],
     "concerts": [
       {
-        "id": 201,
-        "city": {
-          "ru": "Алматы",
-          "en": "Almaty",
-          "kk": "Алматы"
-        },
-        "venue": "Republic Palace",
-        "date": "2025-10-25"
-      },
-      {
         "id": 202,
         "city": {
           "ru": "Астана",
@@ -94,16 +84,6 @@
         },
         "venue": "Altai Concert Hall",
         "date": "2025-12-05"
-      },
-      {
-        "id": 302,
-        "city": {
-          "ru": "Кызылорда",
-          "en": "Kyzylorda",
-          "kk": "Қызылорда"
-        },
-        "venue": "Qyran Palace",
-        "date": "2025-12-10"
       }
     ]
   },
