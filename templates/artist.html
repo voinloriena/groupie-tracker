@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Артист — GroupieTrack</title>
+  <link rel="stylesheet" href="/static/css/style-v3.css" />
+</head>
+<body>
+  <header class="nav small">
+    <div class="nav-left"><a href="/" class="logo">Groupie<span>Track</span></a></div>
+  </header>
+  </header>
+
+  <main class="artist-page">
+    <div id="artist-root" class="artist-root">Загрузка...</div>
+  </main>
+
+  <script>
+    const path = window.location.pathname;
+    const id = path.split('/').filter(Boolean).pop();
+    const lang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('lang') || 'ru';
+    fetch(`/api/artist/${id}?lang=${lang}`).then(r=>r.json()).then(a=>{
+      const root = document.getElementById('artist-root');
+      root.innerHTML = `
+        <section class="artist-hero">
+          <img src="${'${'}a.image${'}'}" alt="${'${'}a.name${'}'}" class="artist-cover"/>
+          <div class="artist-info">
+            <h1>${'${'}a.name${'}'}</h1>
+            <p class="members">Участники: ${'${'}a.members.join(', ')${'}'}</p>
+            <a class="btn primary" href="/">К афише</a>
+          </div>
+        </section>
+        <section class="artist-concerts">
+          <h2>Концерты</h2>
+          <ul>${'${'}a.concerts.map(c=>`<li>${c.city} — ${c.venue} (${c.date}) <button class="btn ghost" onclick="openBooking(${c.id}, '${a.name.replace("'","\'" )}')">Купить</button></li>`).join('')${'}'}</ul>
+        </section>
+      `;
+    });
+
+    function openBooking(concertId, artistName){
+      window.location = '/?open='+concertId;
+    }
+  </script>
+  <script src="/static/js/app-v3.js"></script>
+</body>
+</html>

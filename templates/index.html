@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GroupieTrack — Афиша</title>
+  <link rel="stylesheet" href="/static/css/style-v3.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="nav-left">
+        <div class="logo">Groupie<span>Track</span></div>
+      </div>
+      <div class="nav-right">
+        <div class="search-wrap">
+          <input id="search" placeholder="Search artist or city" />
+        </div>
+        <div class="lang-wrap">
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kk">KK</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <h1>Афиша концертов <span class="accent">КZ</span></h1>
+          <p class="lead">Современная афиша с возможностью бронирования — стильная, быстрая и простая.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true"></div>
+      </section>
+
+      <section class="controls">
+        <div class="filters">
+          <label>Фильтр: <input id="filter" placeholder="город или дата (YYYY-MM-DD)"></label>
+        </div>
+      </section>
+
+      <section id="list" class="grid">
+        <!-- cards injected by JS -->
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>© GroupieTrack — Tomorrow School Yerkanat</div>
+    </footer>
+  </div>
+
+  <!-- artist modal -->
+  <div id="artist-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="close-artist-modal" class="modal-close">✕</button>
+      <div class="modal-body" id="artist-modal-body">Loading...</div>
+    </div>
+  </div>
+
+  <!-- booking modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="close-modal" class="modal-close">✕</button>
+      <div class="modal-body">
+        <h3 id="modal-title">Купить билет</h3>
+        <form id="booking-form" class="booking-form">
+          <input type="hidden" id="concertId" name="concertId" />
+          <label><span id="lbl-name">Имя</span><input id="name" name="name" required /></label>
+          <label><span id="lbl-email">Email</span><input id="email" type="email" name="email" required /></label>
+          <label><span id="lbl-phone">Телефон</span><input id="phone" name="phone" /></label>
+          <div class="modal-actions">
+            <button type="submit" class="btn primary">Забронировать</button>
+            <button type="button" id="cancel" class="btn ghost">Отмена</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app-v3.js"></script>
+</body>
+</html>

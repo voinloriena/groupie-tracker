@@ -1,0 +1,96 @@
+:root{
+  --bg:#0b1020;
+  --card:#0f172a;
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.04);
+  --accent: linear-gradient(90deg,#6ee7b7,#60a5fa);
+  --radius: 14px;
+  --glass-blur: 16px;
+  --text:#e6eef8;
+  --muted:#9fb0c8;
+  font-synthesis: none;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.08), transparent 15%), radial-gradient(800px 400px at 90% 90%, rgba(110,231,183,0.06), transparent 12%), var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-y:auto;
+  scroll-behavior:smooth;
+}
+
+/* nav */
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 28px;
+  backdrop-filter: blur(8px) saturate(120%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.logo{font-weight:800; letter-spacing: -0.02em; font-size:20px}
+.logo span{background:linear-gradient(90deg,#6ee7b7,#60a5fa); -webkit-background-clip:text; background-clip:text; color:transparent}
+.search-wrap input, .controls input, #filter {
+  width:320px; max-width:40vw;
+  padding:12px 14px; border-radius:10px; border:0; outline:none;
+  background: rgba(255,255,255,0.03); color:var(--text);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.search-wrap input:focus{transform:translateY(-2px); box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+
+.lang-wrap{display:flex; gap:8px}
+.lang-btn{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:var(--muted);cursor:pointer;transition:all .18s}
+.lang-btn.active{background:linear-gradient(90deg,#60a5fa,#6ee7b7); color:#022; font-weight:700; border:0}
+
+/* hero */
+.hero{display:flex;gap:40px;align-items:center;justify-content:space-between;padding:48px 64px}
+.hero-inner h1{font-size:44px;margin:0 0 10px 0;line-height:1}
+.lead{color:var(--muted);margin:0 0 6px 0}
+.hero-visual{width:360px;height:220px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));box-shadow:inset 0 -20px 40px rgba(0,0,0,0.6);backdrop-filter: blur(var(--glass-blur));}
+
+/* grid cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;padding:28px 64px}
+.card{
+  border-radius:var(--radius);
+  overflow:hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+  transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+  display:flex; flex-direction:column;
+}
+.card:hover{transform:translateY(-8px); box-shadow: 0 20px 50px rgba(2,6,23,0.7)}
+.thumb{width:100%;height:160px;object-fit:cover; display:block}
+.meta{padding:14px}
+.meta h3{margin:0 0 8px 0;font-size:18px}
+.meta p{margin:6px 0;color:var(--muted);font-size:14px}
+.actions{display:flex;gap:10px;margin-top:12px;align-items:center}
+.btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,#60a5fa,#6ee7b7); color:#022; font-weight:700}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.04)}
+
+/* modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:999}
+.modal.hidden{display:none}
+.modal-card{width:420px;max-width:94%;border-radius:16px;padding:0;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));backdrop-filter: blur(18px) saturate(120%);border:1px solid rgba(255,255,255,0.05)}
+.modal-body{padding:20px}
+.modal-close{position:absolute;right:18px;top:12px;background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+.booking-form label{display:block;margin:10px 0}
+.booking-form input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+.modal-actions{display:flex;gap:10px;margin-top:12px;justify-content:flex-end}
+
+/* footer */
+.footer{padding:24px 64px;color:var(--muted);font-size:13px;border-top:1px solid rgba(255,255,255,0.02)}
+
+/* responsive */
+@media(max-width:900px){
+  .hero{flex-direction:column;align-items:flex-start;padding:28px}
+  .hero-visual{width:100%;height:180px}
+  .grid{padding:20px}
+  .nav{padding:12px}
+}

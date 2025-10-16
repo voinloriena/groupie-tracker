@@ -1,0 +1,26 @@
+:root{--bg1:#0f172a;--bg2:#001b3a}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial; margin:0; background:linear-gradient(180deg,var(--bg1),var(--bg2)); color:#fff}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(0,0,0,0.25)}
+.brand{font-size:18px}
+.controls{display:flex;gap:8px;align-items:center}
+.controls input{padding:8px;border-radius:8px;border:0}
+.controls select{padding:8px;border-radius:8px;border:0}
+.container{padding:20px}
+.concert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding:20px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02));border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .thumb{width:100%;height:160px;object-fit:cover}
+.card .meta{padding:12px}
+.card h3{margin:0 0 8px 0}
+.card p{margin:4px 0;font-size:14px;color:#d0d7e0}
+.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:#ff6b6b;color:#fff;border:none;cursor:pointer;text-decoration:none}
+.actions{display:flex;gap:8px;margin-top:10px}
+@media(max-width:600px){.concert-grid{grid-template-columns:1fr}}
+
+/* modal */
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:1000}
+.modal.hidden{display:none}
+.modal-content{background:#fff;color:#111;padding:18px;border-radius:10px;min-width:320px;max-width:420px;position:relative}
+.modal-close{position:absolute;right:8px;top:8px;background:transparent;border:0;font-size:20px;cursor:pointer}
+.modal-content input{width:100%;padding:8px;margin:8px 0;border-radius:6px;border:1px solid #ccc}
+.modal-content label{font-weight:600}
+.modal-content .submit{background:#2b8aef;color:#fff;border-radius:8px;padding:8px 12px;border:0;cursor:pointer}
